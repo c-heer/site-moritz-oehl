@@ -422,7 +422,13 @@ section {
   align-items: start;
   gap: var(--space-s) var(--space-l);
   padding: var(--space-m) 0;
+  border-top: 1px solid var(--hairline);
   text-decoration: none;
+}
+
+/* A rule above each entry, and one to close the list, so word and sentence read as one row */
+.index li:last-child a {
+  border-bottom: 1px solid var(--hairline);
 }
 
 .index .title {
@@ -568,5 +574,9 @@ section {
   .index a,
   .archive li {
     grid-template-columns: 1fr;
+  }
+
+  .index a {
+    row-gap: var(--space-m);
   }
 }
