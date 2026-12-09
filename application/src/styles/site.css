@@ -419,7 +419,7 @@ section {
 .index a {
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(0, 22rem);
-  align-items: baseline;
+  align-items: start;
   gap: var(--space-s) var(--space-l);
   padding: var(--space-m) 0;
   text-decoration: none;
@@ -427,6 +427,12 @@ section {
 
 .index .title {
   transition: translate .25s ease;
+}
+
+/* Word and sentence start at the same height: both trimmed to the top of their capitals */
+.index .title,
+.index .text {
+  text-box: trim-both cap alphabetic;
 }
 
 .index a:hover {
