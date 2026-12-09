@@ -426,6 +426,38 @@ a:hover .more {
   margin-top: var(--space-s);
 }
 
+/* Timeline: a career, newest first; years beside what happened */
+.timeline {
+  list-style: none;
+}
+
+.timeline li {
+  display: grid;
+  grid-template-columns: 9rem 1fr;
+  gap: var(--space-m);
+  align-items: baseline;
+}
+
+.timeline li + li {
+  margin-top: var(--space-m);
+}
+
+.timeline .role {
+  font-weight: 600;
+  letter-spacing: -.01em;
+}
+
+.timeline .text {
+  color: var(--muted);
+}
+
+@media (max-width: 36rem) {
+  .timeline li {
+    grid-template-columns: 1fr;
+    gap: 0;
+  }
+}
+
 /* Panel: the one thing to do, dark */
 .panel {
   padding: clamp(2rem, 6vw, 4.5rem);

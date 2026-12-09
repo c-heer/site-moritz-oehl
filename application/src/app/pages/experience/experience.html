@@ -7,16 +7,16 @@
   <section>
     <div class="cards">
       <div class="card">
+        <p class="number">1997</p>
+        <p class="text">Erste Artikel als freier Mitarbeiter der Kreiszeitung Böblinger Bote</p>
+      </div>
+      <div class="card">
         <p class="number">5<span class="unit">Jahre</span></p>
-        <p class="text">Vollzeit-Journalist beim SÜDKURIER</p>
+        <p class="text">Volontär und Redakteur beim SÜDKURIER</p>
       </div>
       <div class="card">
-        <p class="number">1<span class="unit">Jahr</span></p>
-        <p class="text">Studium an der University of the South, Sewanee (USA)</p>
-      </div>
-      <div class="card">
-        <p class="number">M.A<span class="point">.</span></p>
-        <p class="text">Magister in Anglistik, Kommunikationswissenschaften und BWL, Bamberg 2006</p>
+        <p class="number">4<span class="unit">Sprachen</span></p>
+        <p class="text">Deutsch, Englisch, Spanisch und Französisch</p>
       </div>
     </div>
   </section>
@@ -34,5 +34,30 @@
     <h2 class="heading">Öffentlichkeitsarbeit<span class="point">.</span></h2>
     <p>Hauptberuflich bin ich für die interne und externe Kommunikation eines großstädtischen Stromnetzbetreibers zuständig. Ob klassische Pressearbeit, Broschüren, Redaktion der Webseite, Marketingmaßnahmen oder Mitarbeiter-Newsletter – ich habe mit allem zu tun, wo Kommunikation drin steckt und drauf steht. Durch regelmäßige Fortbildungen halte ich mein Wissen stets auf dem neuesten Stand.</p>
     <p>Auch bei Celesio, der EnBW, der DaimlerChrysler AG und in der Pressestelle der Universität Bamberg habe ich umfangreiche Erfahrungen in der Öffentlichkeitsarbeit gesammelt.</p>
+  </section>
+
+  <section class="flow">
+    <h2 class="heading">Werdegang<span class="point">.</span></h2>
+    <ol class="timeline">
+      @for (step of career; track step.years + step.role) {
+        <li>
+          <span class="meta">{{ step.years }}</span>
+          <div>
+            <p class="role">{{ step.role }}</p>
+            <p class="text">{{ step.employer }}</p>
+          </div>
+        </li>
+      }
+    </ol>
+
+    <h2 class="heading">Sprachen<span class="point">.</span></h2>
+    <ul class="timeline">
+      @for (language of languages; track language.name) {
+        <li>
+          <span class="meta">{{ language.level }}</span>
+          <p class="role">{{ language.name }}</p>
+        </li>
+      }
+    </ul>
   </section>
 </main>
