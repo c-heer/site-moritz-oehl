@@ -3,7 +3,7 @@ import { Component } from '@angular/core';
 @Component({
   selector: 'footer[siteFooter]',
   template: `
-    <p class="meta">Moritz Oehl · Herrenberg</p>
+    <p class="meta">© {{ year }} Moritz Oehl<span class="point">.</span> Texte und Übersetzungen aus Herrenberg</p>
     <nav class="meta" aria-label="Rechtliches">
       <a href="mailto:mail@moritzoehl.de">mail&#64;moritzoehl.de</a>
       <a href="/impressum/">Impressum</a>
@@ -11,4 +11,6 @@ import { Component } from '@angular/core';
     </nav>
   `,
 })
-export class Footer {}
+export class Footer {
+  protected readonly year = new Date().getFullYear();
+}

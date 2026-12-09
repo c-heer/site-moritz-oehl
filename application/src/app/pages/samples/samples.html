@@ -12,7 +12,13 @@
             <span class="tag">{{ sample.kind }}</span>
             <span class="meta">{{ sample.year }}</span>
           </div>
-          <h2 class="heading">{{ sample.title }}</h2>
+          <h2 class="heading">
+            @if (sample.quoted) {
+              <span class="point">„</span>{{ sample.title }}<span class="point">“</span>
+            } @else {
+              {{ sample.title }}
+            }
+          </h2>
           <p class="text">{{ sample.text }}</p>
         </li>
       }

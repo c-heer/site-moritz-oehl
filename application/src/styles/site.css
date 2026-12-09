@@ -96,9 +96,15 @@ p {
 
 .title,
 .heading,
+.lead,
 .quote,
 .unhyphenated {
   hyphens: manual;
+}
+
+.lead,
+.quote {
+  hanging-punctuation: first;
 }
 
 .point {
@@ -195,6 +201,17 @@ header[siteHeader] nav a[aria-current='page'] {
   color: var(--ink);
 }
 
+/* The current page carries the point; hovering a link shows where it would go */
+header[siteHeader] nav .point {
+  opacity: 0;
+  transition: opacity .15s;
+}
+
+header[siteHeader] nav a:hover .point,
+header[siteHeader] nav a[aria-current='page'] .point {
+  opacity: 1;
+}
+
 footer[siteFooter] {
   display: flex;
   flex-wrap: wrap;
@@ -216,6 +233,31 @@ footer[siteFooter] {
 
 .intro .title {
   font-size: clamp(3rem, 9vw, 6rem);
+}
+
+/* The start page opens wide: the greeting, and beside it who is greeting */
+.intro.wide {
+  display: grid;
+  grid-template-columns: auto minmax(0, 30rem);
+  align-items: last baseline;
+  justify-content: space-between;
+  gap: var(--space-m) var(--space-l);
+  max-width: none;
+}
+
+.intro.wide .title {
+  font-size: clamp(3.5rem, 12vw, 9rem);
+  line-height: .9;
+}
+
+.intro.wide > * + * {
+  margin-top: 0;
+}
+
+@media (max-width: 52rem) {
+  .intro.wide {
+    grid-template-columns: 1fr;
+  }
 }
 
 section {
@@ -386,6 +428,13 @@ a:hover .more {
   font-weight: 700;
   line-height: 1;
   letter-spacing: -.045em;
+}
+
+.unit {
+  margin-left: .3em;
+  font-size: .4em;
+  font-weight: 600;
+  letter-spacing: -.01em;
 }
 
 .number + .text {
