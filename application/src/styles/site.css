@@ -375,6 +375,10 @@ footer[siteFooter] a {
   border-bottom: 1px solid var(--rule);
 }
 
+.entry > :only-child {
+  grid-column: 2;
+}
+
 .entry > .kicker {
   padding-top: .65rem;
 }
@@ -498,6 +502,10 @@ footer[siteFooter] a {
   .archive li {
     grid-template-columns: 1fr;
     gap: .75rem;
+  }
+
+  .entry > :only-child {
+    grid-column: auto;
   }
 
   .article > .prose {
