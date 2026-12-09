@@ -22,4 +22,4 @@ Prerenders every page into `application/dist/browser/`, as it will be uploaded.
 
 ## Deploy
 
-Not yet: `.github/workflows/main.yml` calls lib-site-chaos/.github/workflows/site.yml once its deploy job is switched on.
+Not yet: `.github/main.yml`, moved to `.github/workflows/`, calls lib-site-chaos/.github/workflows/site.yml once its deploy job is switched on.

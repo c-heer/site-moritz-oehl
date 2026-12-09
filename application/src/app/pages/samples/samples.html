@@ -8,9 +8,8 @@
   <ol class="archive">
     @for (sample of samples; track sample.title) {
       <li>
-        <span class="year">{{ sample.year }}</span>
+        <p class="kicker"><span class="year">{{ sample.year }}</span> · {{ sample.kind }}</p>
         <div>
-          <p class="kicker">{{ sample.kind }}</p>
           <h2>{{ sample.title }}</h2>
           <p>{{ sample.text }}</p>
         </div>
