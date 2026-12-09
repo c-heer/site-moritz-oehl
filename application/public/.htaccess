@@ -15,8 +15,13 @@ ErrorDocument 404 /404/index.html
   </FilesMatch>
 </IfModule>
 
-# The old site's addresses lead to the new pages
-<IfModule mod_alias.c>
-  RedirectMatch 301 ^/(leistungen|erfahrung|arbeitsproben|kontakt|impressum)\.html$ /$1/
-  RedirectMatch 301 ^/datenschutz\.html$ /impressum/#datenschutz
+# The old site's addresses lead to the one page and its sections (NE keeps the # unescaped)
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+  RewriteRule ^leistungen(\.html|/)?$ / [R=301,L]
+  RewriteRule ^erfahrung(\.html|/)?$ /#werdegang [R=301,NE,L]
+  RewriteRule ^arbeitsproben(\.html|/)?$ /#texte [R=301,NE,L]
+  RewriteRule ^kontakt(\.html|/)?$ /#kontakt [R=301,NE,L]
+  RewriteRule ^impressum\.html$ /impressum/ [R=301,L]
+  RewriteRule ^datenschutz\.html$ /impressum/#datenschutz [R=301,NE,L]
 </IfModule>

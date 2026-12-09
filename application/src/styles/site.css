@@ -42,6 +42,8 @@
 }
 
 html {
+  scroll-behavior: smooth;
+  scroll-padding-top: var(--space-l);
   background: var(--paper);
   color: var(--ink);
   font-family: 'Inter', system-ui, sans-serif;
@@ -196,19 +198,17 @@ header[siteHeader] nav a {
 }
 
 header[siteHeader] nav a:hover,
-footer[siteFooter] a:hover,
-header[siteHeader] nav a[aria-current='page'] {
+footer[siteFooter] a:hover {
   color: var(--ink);
 }
 
-/* The current page carries the point; hovering a link shows where it would go */
+/* Hovering a link shows its point */
 header[siteHeader] nav .point {
   opacity: 0;
   transition: opacity .15s;
 }
 
-header[siteHeader] nav a:hover .point,
-header[siteHeader] nav a[aria-current='page'] .point {
+header[siteHeader] nav a:hover .point {
   opacity: 1;
 }
 
@@ -250,6 +250,11 @@ section {
 }
 
 .intro + section {
+  margin-top: var(--space-l);
+}
+
+/* A section's text leads into its cards */
+.flow + .cards {
   margin-top: var(--space-l);
 }
 

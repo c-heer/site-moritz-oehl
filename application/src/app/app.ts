@@ -13,7 +13,7 @@ import { Footer } from './layout/footer';
   imports: [RouterOutlet, Header, Footer],
   host: { class: 'page' },
   template: `
-    <header siteHeader [section]="page().section"></header>
+    <header siteHeader></header>
     <router-outlet />
     <footer siteFooter></footer>
   `,
