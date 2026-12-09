@@ -102,6 +102,27 @@ p {
   hyphens: manual;
 }
 
+/* The statement on the start page spans the page like the greeting, set between the cards */
+.statement {
+  margin: var(--space-xl) 0;
+}
+
+.statement .quote {
+  max-width: 19em;
+  font-size: clamp(1.75rem, 5.4vw, 4.25rem);
+  font-weight: 600;
+  line-height: 1.08;
+  letter-spacing: -.03em;
+}
+
+.statement figcaption {
+  margin-top: var(--space-m);
+}
+
+.statement + section {
+  margin-top: 0;
+}
+
 /* An opening quotation mark hangs into the margin, so the text keeps its edge */
 blockquote.quote {
   text-indent: -.42em;
