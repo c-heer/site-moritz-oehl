@@ -11,13 +11,7 @@
           <p class="year">{{ article.year }}</p>
           <div>
             <p class="meta">{{ article.kind }}</p>
-            <h2 class="heading">
-              @if (article.quoted) {
-                <span class="point">„</span>{{ article.title }}<span class="point">“</span>
-              } @else {
-                {{ article.title }}
-              }
-            </h2>
+            <h2 class="heading">{{ article.title }}</h2>
             <p class="text">{{ article.text }}</p>
           </div>
         </li>
