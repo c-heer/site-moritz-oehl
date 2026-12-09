@@ -420,19 +420,12 @@ a:hover .more {
   color: var(--point);
 }
 
-/* Numbers: the facts of a career, large */
+/* Numbers: the years a career turned, large */
 .number {
   font-size: clamp(2.5rem, 5vw, 3.5rem);
   font-weight: 700;
   line-height: 1;
   letter-spacing: -.035em;
-}
-
-.unit {
-  margin-left: .3em;
-  font-size: .4em;
-  font-weight: 600;
-  letter-spacing: -.01em;
 }
 
 .number + .text {
