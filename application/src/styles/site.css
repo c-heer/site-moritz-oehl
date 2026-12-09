@@ -280,10 +280,9 @@ section {
   margin-top: var(--space-l);
 }
 
-/* The statement: a sentence set across the page; its opening mark hangs into the margin */
+/* The statement: a sentence set across the page */
 .statement-block blockquote {
   max-width: 19em;
-  text-indent: -.42em;
 }
 
 .statement-block figcaption {
