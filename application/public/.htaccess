@@ -23,5 +23,5 @@ ErrorDocument 404 /404/index.html
   RewriteRule ^arbeitsproben(\.html|/)?$ /texte/ [R=301,L]
   RewriteRule ^kontakt\.html$ /kontakt/ [R=301,L]
   RewriteRule ^impressum\.html$ /impressum/ [R=301,L]
-  RewriteRule ^datenschutz\.html$ /impressum/#datenschutz [R=301,NE,L]
+  RewriteRule ^datenschutz\.html$ /datenschutz/ [R=301,L]
 </IfModule>

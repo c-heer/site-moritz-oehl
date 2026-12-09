@@ -4,6 +4,7 @@ import { Career } from './pages/career/career';
 import { Texts } from './pages/texts/texts';
 import { Contact } from './pages/contact/contact';
 import { Imprint } from './pages/imprint/imprint';
+import { Privacy } from './pages/privacy/privacy';
 import { NotFound } from './pages/not-found/not-found';
 
 // What the page frame needs to know about a page
@@ -68,8 +69,14 @@ export const routes: Routes = [
   {
     path: 'impressum',
     component: Imprint,
-    title: 'Impressum & Datenschutz · Moritz Oehl',
-    data: { description: 'Impressum und Datenschutzerklärung von moritzoehl.de.' } satisfies Page,
+    title: 'Impressum · Moritz Oehl',
+    data: { description: 'Impressum von moritzoehl.de.' } satisfies Page,
+  },
+  {
+    path: 'datenschutz',
+    component: Privacy,
+    title: 'Datenschutz · Moritz Oehl',
+    data: { description: 'Datenschutzerklärung von moritzoehl.de.' } satisfies Page,
   },
   { path: '404', ...notFound },
   { path: '**', ...notFound },

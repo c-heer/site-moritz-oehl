@@ -7,7 +7,7 @@ import { Component } from '@angular/core';
     <nav class="meta" aria-label="Rechtliches">
       <a href="mailto:mail@moritzoehl.de">mail&#64;moritzoehl.de</a>
       <a href="/impressum/">Impressum</a>
-      <a href="/impressum/#datenschutz">Datenschutz</a>
+      <a href="/datenschutz/">Datenschutz</a>
     </nav>
   `,
 })
