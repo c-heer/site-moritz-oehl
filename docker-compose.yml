@@ -1,0 +1,15 @@
+# npm start -> http://localhost:4302, npm stop, npm test (package.json)
+services:
+  node:
+    container_name: moritzoehl-dev
+    build:
+      context: .
+      dockerfile: docker/Dockerfile
+    # Installs what package.json lists, then the dev server with hot reload
+    command: sh -c "npm install --no-audit --no-fund && npm start -- --port 4302"
+    ports:
+      - "4302:4302"
+    stdin_open: true
+    tty: true
+    volumes:
+      - ./application:/application

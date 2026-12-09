@@ -1,0 +1,20 @@
+<main class="article">
+  <header class="article-head">
+    <p class="kicker">Arbeitsproben</p>
+    <h1>Aus dem Archiv<span class="dot">.</span></h1>
+    <p class="lead">Hier können Sie sich selbst von meiner Fähigkeit überzeugen, auch komplexe Themen interessant, spannend und verständlich aufzubereiten.</p>
+  </header>
+
+  <ol class="archive">
+    @for (sample of samples; track sample.title) {
+      <li>
+        <span class="year">{{ sample.year }}</span>
+        <div>
+          <p class="kicker">{{ sample.kind }}</p>
+          <h2>{{ sample.title }}</h2>
+          <p>{{ sample.text }}</p>
+        </div>
+      </li>
+    }
+  </ol>
+</main>

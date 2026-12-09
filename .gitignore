@@ -1,0 +1,10 @@
+# IDEs and editors
+/.idea
+
+# macOS
+.DS_Store
+
+# Angular
+/application/node_modules
+/application/dist
+/application/.angular

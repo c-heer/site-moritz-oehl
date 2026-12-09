@@ -1,0 +1,22 @@
+# Unknown URLs show the 404 page
+ErrorDocument 404 /404/index.html
+
+# Caching: CSS and JS file names carry a hash of their content, so browsers and Cloudflare may keep
+# them for a year; HTML and text files are checked on every visit, so a deploy shows up at once.
+<IfModule mod_headers.c>
+  <FilesMatch "\.(css|js|woff2)$">
+    Header set Cache-Control "public, max-age=31536000, immutable"
+  </FilesMatch>
+  <FilesMatch "\.(png|jpg|webp|ico|svg|webmanifest)$">
+    Header set Cache-Control "public, max-age=604800"
+  </FilesMatch>
+  <FilesMatch "\.(html|txt|md)$">
+    Header set Cache-Control "no-cache"
+  </FilesMatch>
+</IfModule>
+
+# The old site's addresses lead to the new pages
+<IfModule mod_alias.c>
+  RedirectMatch 301 ^/(leistungen|erfahrung|arbeitsproben|kontakt|impressum)\.html$ /$1/
+  RedirectMatch 301 ^/datenschutz\.html$ /impressum/#datenschutz
+</IfModule>

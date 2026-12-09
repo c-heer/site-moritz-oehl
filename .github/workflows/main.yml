@@ -1,0 +1,22 @@
+# Off until the host and its FTP secrets exist: remove the comment signs to switch the deploy on
+# name: Production Workflow
+# run-name: ${{ github.event.head_commit.message }}
+# # Every push that changes the site (or by hand): build, test and upload, in lib-site-chaos/.github/workflows/site.yml
+# on:
+#   push:
+#     branches: [main]
+#     paths-ignore:
+#       - '.claude/**'
+#   workflow_dispatch:
+#
+# permissions:
+#   # The version's tag
+#   contents: write
+#
+# jobs:
+#   deploy:
+#     uses: c-heer/lib-site-chaos/.github/workflows/site.yml@main
+#     with:
+#       local: application/dist/browser/
+#       remote: ./site/
+#     secrets: inherit
