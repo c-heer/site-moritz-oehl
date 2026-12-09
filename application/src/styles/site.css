@@ -570,12 +570,36 @@ section {
     top: .55rem;
   }
 
-  .index a,
-  .archive li {
+  .index a {
     grid-template-columns: 1fr;
+    row-gap: var(--space-m);
   }
 
-  .index a {
-    row-gap: var(--space-m);
+  /* Year and kind share one small line above the headline */
+  .archive li {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 0 .35em;
+  }
+
+  .archive li > div {
+    display: contents;
+  }
+
+  .archive .year {
+    font-size: var(--size-meta);
+    font-weight: 500;
+    line-height: 1.5;
+    letter-spacing: 0;
+  }
+
+  .archive .year::after {
+    content: ' ·';
+  }
+
+  .archive .heading,
+  .archive .text {
+    flex-basis: 100%;
   }
 }
