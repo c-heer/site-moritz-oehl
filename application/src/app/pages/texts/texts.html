@@ -1,25 +1,25 @@
 <main>
   <div class="intro">
-    <h1 class="title">Texte<span class="point">.</span></h1>
+    <h1 class="display">Texte<span class="point">.</span></h1>
     <p class="lead">Reportagen, Porträts und Features aus meiner Zeit als Journalist und in der Unternehmenskommunikation.</p>
   </div>
 
   <section>
-    <ol class="cards two articles">
+    <ol class="archive">
       @for (article of articles; track article.title) {
-        <li class="card">
-          <div class="card-top">
-            <span class="tag">{{ article.kind }}</span>
-            <span class="meta">{{ article.year }}</span>
+        <li>
+          <p class="year">{{ article.year }}</p>
+          <div>
+            <p class="meta">{{ article.kind }}</p>
+            <h2 class="heading">
+              @if (article.quoted) {
+                <span class="point">„</span>{{ article.title }}<span class="point">“</span>
+              } @else {
+                {{ article.title }}
+              }
+            </h2>
+            <p class="text">{{ article.text }}</p>
           </div>
-          <h2 class="heading">
-            @if (article.quoted) {
-              <span class="point">„</span>{{ article.title }}<span class="point">“</span>
-            } @else {
-              {{ article.title }}
-            }
-          </h2>
-          <p class="text">{{ article.text }}</p>
         </li>
       }
     </ol>

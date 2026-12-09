@@ -1,53 +1,57 @@
 <main>
-  <div class="intro greeting">
-    <h1 class="title">Guten Tag<span class="point">.</span></h1>
+  <div class="intro wide">
+    <h1 class="display">Guten Tag<span class="point">.</span></h1>
     <p class="lead">Mein Name ist Moritz Oehl. Ich bin Pressesprecher und schreibe seit 1997: als Journalist, als Redakteur und heute in der Unternehmenskommunikation.</p>
   </div>
 
-  <section>
-    <ol class="cards numbers">
-      <li class="card">
-        <p class="number">1997</p>
+  <section aria-label="Stationen">
+    <ol class="stations">
+      <li>
+        <p class="year">1997</p>
         <p class="text">Erste Artikel als freier Mitarbeiter der Kreiszeitung Böblinger Bote</p>
       </li>
-      <li class="card">
-        <p class="number">2006</p>
+      <li>
+        <p class="year">2006</p>
         <p class="text">Volontariat beim SÜDKURIER, danach Lokalredakteur</p>
       </li>
-      <li class="card">
-        <p class="number">2016</p>
+      <li>
+        <p class="year">2016</p>
         <p class="text">Unternehmens&shy;kommunikation bei der Stuttgart Netze</p>
       </li>
-      <li class="card">
-        <p class="number">2022</p>
+      <li>
+        <p class="year">2022</p>
         <p class="text">Pressesprecher, heute bei der Netze BW</p>
       </li>
     </ol>
   </section>
 
-  <figure class="statement">
-    <blockquote class="quote"><span class="point">„</span>Die Fähigkeit, sich klar auszudrücken, ist die Voraussetzung dafür, andere zu beeinflussen.<span class="point">“</span></blockquote>
-    <figcaption class="meta">Moritz Oehl</figcaption>
-  </figure>
-
   <section>
-    <div class="cards two">
-      <a class="card" href="/werdegang/">
-        <h2 class="heading">Werdegang<span class="point">.</span></h2>
-        <p class="text">Vom freien Mitarbeiter einer Kreiszeitung über den SÜDKURIER bis in die Unternehmenskommunikation.</p>
-        <span class="more">Weiterlesen <app-icon [svg]="icons.ArrowRight" /></span>
-      </a>
-      <a class="card" href="/texte/">
-        <h2 class="heading">Texte<span class="point">.</span></h2>
-        <p class="text">Reportagen, Porträts und Features aus meiner Zeit als Journalist und in der Unternehmenskommunikation.</p>
-        <span class="more">Weiterlesen <app-icon [svg]="icons.ArrowRight" /></span>
-      </a>
-    </div>
+    <figure class="statement-block">
+      <blockquote class="statement"><span class="point">„</span>Die Fähigkeit, sich klar auszudrücken, ist die Voraussetzung dafür, andere zu beeinflussen.<span class="point">“</span></blockquote>
+      <figcaption class="meta">Moritz Oehl</figcaption>
+    </figure>
   </section>
 
-  <section class="panel">
-    <h2 class="quote">Kontakt<span class="point">.</span></h2>
-    <p class="text">Am einfachsten erreichen Sie mich per E-Mail.</p>
-    <p><a class="button" href="mailto:mail@moritzoehl.de"><app-icon [svg]="icons.Mail" /> mail&#64;moritzoehl.de</a></p>
+  <section>
+    <ul class="index">
+      <li>
+        <a href="/werdegang/">
+          <span class="title">Werdegang<span class="point">.</span></span>
+          <span class="text">Vom freien Mitarbeiter einer Kreiszeitung über den SÜDKURIER bis in die Unternehmenskommunikation.</span>
+        </a>
+      </li>
+      <li>
+        <a href="/texte/">
+          <span class="title">Texte<span class="point">.</span></span>
+          <span class="text">Reportagen, Porträts und Features aus meiner Zeit als Journalist und in der Unternehmenskommunikation.</span>
+        </a>
+      </li>
+      <li>
+        <a href="/kontakt/">
+          <span class="title">Kontakt<span class="point">.</span></span>
+          <span class="text">Am einfachsten erreichen Sie mich per E-Mail.</span>
+        </a>
+      </li>
+    </ul>
   </section>
 </main>

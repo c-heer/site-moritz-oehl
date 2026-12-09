@@ -1,7 +1,7 @@
 /*
-  "Auf den Punkt": the site of a writer. Text sits in a reading column; what belongs together
-  sits on a card, the one thing to do sits on a dark panel. Space instead of lines, one typeface
-  in fixed sizes, and one red mark, the full stop, that ends the name and every page title.
+  "Auf den Punkt": the site of a man of words, set in type alone.
+  No boxes, no pictures: size, weight and space carry the page, and the red full stop marks
+  what matters. The point ends the name and every title; on the timelines it marks each station.
 */
 @font-face {
   font-family: 'Inter';
@@ -14,11 +14,9 @@
 :root {
   --paper: #ffffff;
   --ink: #161616;
-  --muted: #6e6e6e;
+  --muted: #707070;
+  --hairline: #e4e4e4;
   --point: #d0402b;
-  --card: #f4f2ee;
-  --card-hover: #ece9e3;
-  --radius: 1.25rem;
 
   /* The page, and the column text is read in */
   --width: 72rem;
@@ -29,7 +27,10 @@
   --space-s: .5rem;
   --space-m: 1.5rem;
   --space-l: 3rem;
-  --space-xl: clamp(4.5rem, 10vw, 7rem);
+  --space-xl: clamp(4.5rem, 10vw, 7.5rem);
+
+  /* The point as a mark: its size, and where it sits on a timeline */
+  --dot: .75rem;
 }
 
 *, *::before, *::after {
@@ -49,7 +50,7 @@ html {
   text-size-adjust: 100%;
 }
 
-/* Type: five sizes, each with its own weight, tracking and leading */
+/* Type: a fixed set of sizes, each with its own weight, tracking and leading */
 body,
 .text {
   font-size: 1.0625rem;
@@ -58,11 +59,26 @@ body,
   letter-spacing: -.006em;
 }
 
-.title {
-  font-size: clamp(2.75rem, 8vw, 4.75rem);
+.display {
+  font-size: clamp(3.75rem, 14vw, 11rem);
   font-weight: 700;
-  line-height: 1.02;
-  letter-spacing: -.035em;
+  line-height: .9;
+  letter-spacing: -.045em;
+}
+
+.title {
+  font-size: clamp(2.75rem, 8vw, 5.5rem);
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: -.04em;
+  text-wrap: balance;
+}
+
+.statement {
+  font-size: clamp(1.75rem, 5vw, 4rem);
+  font-weight: 600;
+  line-height: 1.1;
+  letter-spacing: -.03em;
   text-wrap: balance;
 }
 
@@ -75,7 +91,7 @@ body,
 }
 
 .lead {
-  font-size: clamp(1.25rem, 2.4vw, 1.4375rem);
+  font-size: clamp(1.25rem, 2.4vw, 1.5rem);
   font-weight: 400;
   line-height: 1.5;
   letter-spacing: -.015em;
@@ -85,8 +101,8 @@ body,
   font-size: .875rem;
   font-weight: 500;
   line-height: 1.5;
-  letter-spacing: 0;
   color: var(--muted);
+  font-variant-numeric: tabular-nums;
 }
 
 p {
@@ -94,38 +110,13 @@ p {
   hyphens: auto;
 }
 
+.display,
 .title,
+.statement,
 .heading,
 .lead,
-.quote,
 .unhyphenated {
   hyphens: manual;
-}
-
-/* The statement on the start page spans the page like the greeting, set between the cards */
-.statement {
-  margin: var(--space-xl) 0;
-}
-
-.statement .quote {
-  max-width: 19em;
-  font-size: clamp(1.75rem, 5.4vw, 4.25rem);
-  font-weight: 600;
-  line-height: 1.08;
-  letter-spacing: -.03em;
-}
-
-.statement figcaption {
-  margin-top: var(--space-m);
-}
-
-.statement + section {
-  margin-top: 0;
-}
-
-/* An opening quotation mark hangs into the margin, so the text keeps its edge */
-blockquote.quote {
-  text-indent: -.42em;
 }
 
 .point {
@@ -169,7 +160,7 @@ a:hover {
   height: 100%;
 }
 
-/* The column */
+/* The page */
 .page {
   display: flex;
   flex-direction: column;
@@ -242,28 +233,23 @@ footer[siteFooter] {
   padding-bottom: var(--space-l);
 }
 
-/* Blocks: the intro opens a page, sections follow with the same rhythm inside */
+/* Sections: the intro opens a page, sections follow with the same rhythm */
 .intro {
+  max-width: var(--measure);
   padding-top: var(--space-xl);
 }
 
-.intro,
-.flow {
-  max-width: var(--measure);
+.intro.wide {
+  max-width: none;
 }
 
-.intro .title {
-  font-size: clamp(3rem, 9vw, 6rem);
+.intro > * + *,
+.flow > * + * {
+  margin-top: var(--space-m);
 }
 
-/* The start page greets large; who is greeting follows in the lead */
-.intro.greeting .title {
-  font-size: clamp(3.5rem, 13vw, 9rem);
-  line-height: .92;
-}
-
-.intro.greeting .lead {
-  max-width: 34rem;
+.intro .lead {
+  max-width: 36rem;
 }
 
 section {
@@ -274,19 +260,8 @@ section {
   margin-top: var(--space-l);
 }
 
-/* A section's text leads into its cards */
-.flow + .cards {
-  margin-top: var(--space-l);
-}
-
-/* Blocks that belong together follow closely */
-.panel + .cards {
-  margin-top: 1rem;
-}
-
-.flow > * + *,
-.intro > * + * {
-  margin-top: var(--space-m);
+.flow {
+  max-width: var(--measure);
 }
 
 .flow > .heading + *,
@@ -298,7 +273,17 @@ section {
   margin-top: var(--space-l);
 }
 
-/* Lists: the red point instead of a bullet */
+/* The statement: a sentence set across the page; its opening mark hangs into the margin */
+.statement-block blockquote {
+  max-width: 19em;
+  text-indent: -.42em;
+}
+
+.statement-block figcaption {
+  margin-top: var(--space-m);
+}
+
+/* Lists in text: the point instead of a bullet */
 .points {
   list-style: none;
 }
@@ -323,17 +308,190 @@ section {
   background: var(--point);
 }
 
-/* The quote on the start page: set like a large heading, its quotation marks in red */
-.quote {
-  max-width: 24ch;
-  font-size: clamp(1.875rem, 4.4vw, 3.25rem);
-  font-weight: 550;
-  line-height: 1.15;
-  letter-spacing: -.022em;
-  text-wrap: balance;
+/*
+  Timeline: stations on a thin line, each marked by the point.
+  Across the page on the start page, down the page on the career page and on phones.
+*/
+.stations {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 12rem), 1fr));
+  list-style: none;
 }
 
-/* Button: one kind, for the one thing to do on a page */
+.stations li,
+.timeline li {
+  position: relative;
+}
+
+.stations li {
+  padding: calc(var(--dot) + var(--space-m)) var(--space-m) 0 0;
+}
+
+.stations li::before,
+.timeline li::before {
+  content: '';
+  position: absolute;
+  background: var(--hairline);
+}
+
+.stations li::before {
+  top: calc(var(--dot) / 2);
+  left: 0;
+  right: 0;
+  height: 1px;
+}
+
+.stations li::after,
+.timeline li::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: var(--dot);
+  height: var(--dot);
+  border-radius: 50%;
+  background: var(--point);
+}
+
+.stations .year {
+  font-size: clamp(2rem, 3.6vw, 2.75rem);
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: -.035em;
+  font-variant-numeric: tabular-nums;
+}
+
+.stations .text {
+  margin-top: var(--space-s);
+  color: var(--muted);
+  hyphens: manual;
+}
+
+.timeline {
+  list-style: none;
+}
+
+.timeline li {
+  padding: 0 0 var(--space-l) calc(var(--dot) + var(--space-m));
+}
+
+.timeline li::before {
+  top: var(--dot);
+  bottom: 0;
+  left: calc(var(--dot) / 2);
+  width: 1px;
+}
+
+.timeline li:last-child {
+  padding-bottom: 0;
+}
+
+.timeline li:last-child::before {
+  display: none;
+}
+
+.timeline li::after {
+  top: .2rem;
+}
+
+.timeline .role {
+  margin-top: .15rem;
+  font-weight: 600;
+  letter-spacing: -.01em;
+}
+
+.timeline .text {
+  color: var(--muted);
+}
+
+/* Index: the start page's way into the site, one large word per page */
+.index {
+  list-style: none;
+}
+
+.index a {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 22rem);
+  align-items: baseline;
+  gap: var(--space-s) var(--space-l);
+  padding: var(--space-m) 0;
+  text-decoration: none;
+}
+
+.index .title {
+  transition: translate .25s ease;
+}
+
+.index a:hover {
+  color: inherit;
+}
+
+.index a:hover .title {
+  translate: .5rem 0;
+}
+
+.index .text {
+  color: var(--muted);
+  hyphens: manual;
+}
+
+/* Archive: texts listed by year, like a newspaper's index */
+.archive {
+  list-style: none;
+}
+
+.archive li {
+  display: grid;
+  grid-template-columns: 7rem minmax(0, 1fr);
+  gap: var(--space-s) var(--space-m);
+}
+
+.archive li + li {
+  margin-top: var(--space-l);
+}
+
+.archive .year {
+  font-size: clamp(1.375rem, 3vw, 1.75rem);
+  font-weight: 650;
+  line-height: 1.25;
+  letter-spacing: -.015em;
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.archive .heading {
+  margin: .15rem 0 var(--space-s);
+}
+
+.archive .text {
+  max-width: var(--measure);
+  color: var(--muted);
+}
+
+/* Contact: the address large, the rest small beside each other */
+.mail {
+  display: inline-block;
+  font-size: clamp(1.75rem, 6.5vw, 5rem);
+  font-weight: 650;
+  line-height: 1.1;
+  letter-spacing: -.035em;
+  text-decoration-color: var(--point);
+  text-decoration-thickness: .06em;
+  text-underline-offset: .12em;
+  white-space: nowrap;
+}
+
+.details {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 12rem), 1fr));
+  gap: var(--space-l) var(--space-m);
+}
+
+.details dd {
+  margin-top: var(--space-s);
+}
+
+/* Button: for the one thing to do on a page */
 .button {
   display: inline-flex;
   align-items: center;
@@ -352,186 +510,7 @@ section {
   color: var(--paper);
 }
 
-/* Cards: what belongs together, side by side */
-.cards {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr));
-  gap: 1rem;
-  list-style: none;
-}
-
-.cards.two {
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 24rem), 1fr));
-}
-
-.cards.numbers {
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 13rem), 1fr));
-}
-
-.cards.numbers .text {
-  hyphens: manual;
-}
-
-.card {
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-s);
-  padding: clamp(1.5rem, 3vw, 2.25rem);
-  border-radius: var(--radius);
-  background: var(--card);
-  color: inherit;
-  text-decoration: none;
-  transition: background .15s;
-}
-
-a.card:hover {
-  background: var(--card-hover);
-  color: inherit;
-}
-
-.card .heading + .text,
-.card .heading + .points {
-  margin-top: var(--space-s);
-}
-
-.card .text {
-  color: var(--muted);
-}
-
-.card .more {
-  margin-top: auto;
-  padding-top: var(--space-m);
-}
-
-.card-top {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: var(--space-m);
-  margin-bottom: var(--space-s);
-}
-
-.tag {
-  padding: .2rem .65rem;
-  border-radius: 999px;
-  background: var(--paper);
-  font-size: .8125rem;
-  font-weight: 500;
-  color: var(--ink);
-}
-
-.more {
-  display: inline-flex;
-  align-items: center;
-  gap: .35rem;
-  font-weight: 500;
-  text-decoration: none;
-}
-
-.more .icon {
-  transition: translate .15s;
-}
-
-a:hover .more .icon,
-.more:hover .icon {
-  translate: .2rem 0;
-}
-
-a:hover .more {
-  color: var(--point);
-}
-
-/* Numbers: the years a career turned, large */
-.number {
-  font-size: clamp(2.5rem, 5vw, 3.5rem);
-  font-weight: 700;
-  line-height: 1;
-  letter-spacing: -.035em;
-}
-
-.number + .text {
-  margin-top: var(--space-s);
-}
-
-/* Timeline: a career, newest first; years beside what happened */
-.timeline {
-  list-style: none;
-}
-
-.timeline li {
-  display: grid;
-  grid-template-columns: 9rem 1fr;
-  gap: var(--space-m);
-  align-items: baseline;
-}
-
-.timeline li + li {
-  margin-top: var(--space-m);
-}
-
-.timeline .role {
-  font-weight: 600;
-  letter-spacing: -.01em;
-}
-
-.timeline .text {
-  color: var(--muted);
-}
-
-@media (max-width: 36rem) {
-  .timeline li {
-    grid-template-columns: 1fr;
-    gap: 0;
-  }
-}
-
-/* Panel: the one thing to do, dark */
-.panel {
-  padding: clamp(2rem, 6vw, 4.5rem);
-  border-radius: var(--radius);
-  background: var(--ink);
-  color: var(--paper);
-}
-
-.panel > * {
-  max-width: var(--measure);
-}
-
-.panel > * + * {
-  margin-top: var(--space-m);
-}
-
-.panel .quote {
-  max-width: 28ch;
-}
-
-.panel .text {
-  color: color-mix(in srgb, var(--paper) 70%, transparent);
-}
-
-.panel .button {
-  background: var(--paper);
-  color: var(--ink);
-}
-
-.panel .button:hover {
-  background: var(--point);
-  color: var(--paper);
-}
-
-.panel a.quote {
-  display: inline-block;
-  max-width: none;
-  font-size: clamp(1.5rem, 6.5vw, 3.5rem);
-  white-space: nowrap;
-  text-decoration: none;
-}
-
-.panel a:not(.button) {
-  text-decoration-color: color-mix(in srgb, var(--paper) 40%, transparent);
-}
-
-@media (max-width: 36rem) {
+@media (max-width: 40rem) {
   header[siteHeader] nav {
     width: 100%;
     flex-wrap: nowrap;
@@ -541,5 +520,44 @@ a:hover .more {
 
   header[siteHeader] nav a {
     font-size: .875rem;
+  }
+
+  /* The stations run down the page like the career */
+  .stations {
+    grid-template-columns: 1fr;
+  }
+
+  .stations li {
+    padding: 0 0 var(--space-l) calc(var(--dot) + var(--space-m));
+  }
+
+  .stations li::before {
+    top: var(--dot);
+    bottom: 0;
+    left: calc(var(--dot) / 2);
+    right: auto;
+    width: 1px;
+    height: auto;
+  }
+
+  .stations li:last-child {
+    padding-bottom: 0;
+  }
+
+  .stations li:last-child::before {
+    display: none;
+  }
+
+  .stations li::after {
+    top: .55rem;
+  }
+
+  .index a,
+  .archive li {
+    grid-template-columns: 1fr;
+  }
+
+  .archive .year {
+    font-size: 1rem;
   }
 }

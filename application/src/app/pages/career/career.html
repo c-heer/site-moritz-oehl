@@ -1,6 +1,6 @@
 <main>
   <div class="intro">
-    <h1 class="title">Werdegang<span class="point">.</span></h1>
+    <h1 class="display">Werdegang<span class="point">.</span></h1>
     <p class="lead">Vom freien Mitarbeiter einer Kreiszeitung über Volontariat und Redaktion beim SÜDKURIER bis in die Unternehmenskommunikation.</p>
   </div>
 
@@ -8,11 +8,9 @@
     <ol class="timeline">
       @for (step of career; track step.years + step.role) {
         <li>
-          <span class="meta">{{ step.years }}</span>
-          <div>
-            <p class="role">{{ step.role }}</p>
-            <p class="text">{{ step.employer }}</p>
-          </div>
+          <p class="meta">{{ step.years }}</p>
+          <p class="role">{{ step.role }}</p>
+          <p class="text">{{ step.employer }}</p>
         </li>
       }
     </ol>
@@ -20,29 +18,25 @@
     <h2 class="heading">Studium<span class="point">.</span></h2>
     <ol class="timeline">
       <li>
-        <span class="meta">2000 – 2006</span>
-        <div>
-          <p class="role">Magister (M.A.) in Anglistik, BWL und Kommunikationswissenschaften</p>
-          <p class="text">Otto-Friedrich-Universität Bamberg</p>
-        </div>
+        <p class="meta">2000 – 2006</p>
+        <p class="role">Magister (M.A.) in Anglistik, BWL und Kommunikationswissenschaften</p>
+        <p class="text">Otto-Friedrich-Universität Bamberg</p>
       </li>
       <li>
-        <span class="meta">2002 – 2003</span>
-        <div>
-          <p class="role">Anglistik, Geschichte und Volkswirtschaftslehre</p>
-          <p class="text">The University of the South, Sewanee (USA)</p>
-        </div>
+        <p class="meta">2002 – 2003</p>
+        <p class="role">Anglistik, Geschichte und Volkswirtschaftslehre</p>
+        <p class="text">The University of the South, Sewanee (USA)</p>
       </li>
     </ol>
 
     <h2 class="heading">Sprachen<span class="point">.</span></h2>
-    <ul class="timeline">
+    <dl class="details">
       @for (language of languages; track language.name) {
-        <li>
-          <span class="meta">{{ language.level }}</span>
-          <p class="role">{{ language.name }}</p>
-        </li>
+        <div>
+          <dt class="meta">{{ language.level }}</dt>
+          <dd>{{ language.name }}</dd>
+        </div>
       }
-    </ul>
+    </dl>
   </section>
 </main>
