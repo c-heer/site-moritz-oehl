@@ -62,7 +62,7 @@ body,
   font-size: clamp(2.75rem, 8vw, 4.75rem);
   font-weight: 700;
   line-height: 1.02;
-  letter-spacing: -.045em;
+  letter-spacing: -.035em;
   text-wrap: balance;
 }
 
@@ -70,7 +70,7 @@ body,
   font-size: clamp(1.375rem, 3vw, 1.75rem);
   font-weight: 650;
   line-height: 1.25;
-  letter-spacing: -.022em;
+  letter-spacing: -.015em;
   text-wrap: balance;
 }
 
@@ -235,28 +235,37 @@ footer[siteFooter] {
   font-size: clamp(3rem, 9vw, 6rem);
 }
 
-/* The start page opens wide: the greeting, and beside it who is greeting */
+/* The start page opens wide: the greeting across the page, who is greeting below it on the right */
 .intro.wide {
   display: grid;
-  grid-template-columns: auto minmax(0, 30rem);
-  align-items: last baseline;
-  justify-content: space-between;
-  gap: var(--space-m) var(--space-l);
+  grid-template-columns: 1fr 1fr;
+  column-gap: var(--space-l);
   max-width: none;
 }
 
 .intro.wide .title {
-  font-size: clamp(3.5rem, 12vw, 9rem);
-  line-height: .9;
+  grid-column: 1 / -1;
+  font-size: clamp(3.5rem, 13vw, 10rem);
+  line-height: .92;
 }
 
-.intro.wide > * + * {
-  margin-top: 0;
+.intro.wide .lead {
+  grid-column: 2;
+  margin-top: var(--space-l);
+}
+
+.intro.wide + section {
+  margin-top: var(--space-xl);
 }
 
 @media (max-width: 52rem) {
   .intro.wide {
     grid-template-columns: 1fr;
+  }
+
+  .intro.wide .lead {
+    grid-column: 1;
+    margin-top: var(--space-m);
   }
 }
 
@@ -314,11 +323,11 @@ section {
 
 /* The quote on the start page: set like a large heading */
 .quote {
-  max-width: 22ch;
-  font-size: clamp(2rem, 5vw, 3.5rem);
-  font-weight: 650;
-  line-height: 1.12;
-  letter-spacing: -.035em;
+  max-width: 24ch;
+  font-size: clamp(1.875rem, 4.4vw, 3.25rem);
+  font-weight: 550;
+  line-height: 1.15;
+  letter-spacing: -.022em;
   text-wrap: balance;
 }
 
@@ -427,7 +436,7 @@ a:hover .more {
   font-size: clamp(2.5rem, 5vw, 3.5rem);
   font-weight: 700;
   line-height: 1;
-  letter-spacing: -.045em;
+  letter-spacing: -.035em;
 }
 
 .unit {
