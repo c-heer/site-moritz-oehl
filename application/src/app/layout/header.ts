@@ -11,7 +11,7 @@ const pages = [
 @Component({
   selector: 'header[siteHeader]',
   template: `
-    <a class="masthead" href="/" aria-label="Moritz Oehl, zur Startseite">Moritz Oehl<span class="dot">.</span></a>
+    <a class="name" href="/" aria-label="Moritz Oehl, zur Startseite">Moritz Oehl<span class="point">.</span></a>
     <nav aria-label="Seiten">
       @for (page of pages; track page.id) {
         <a [href]="page.href" [attr.aria-current]="section() === page.id ? 'page' : null">{{ page.name }}</a>

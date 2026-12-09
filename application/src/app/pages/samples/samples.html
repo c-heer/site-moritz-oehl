@@ -1,19 +1,18 @@
-<main class="article">
-  <header class="article-head">
-    <p class="kicker">Arbeitsproben</p>
-    <h1>Aus dem Archiv<span class="dot">.</span></h1>
+<main>
+  <div class="intro">
+    <h1 class="title">Arbeitsproben<span class="point">.</span></h1>
     <p class="lead">Hier können Sie sich selbst von meiner Fähigkeit überzeugen, auch komplexe Themen interessant, spannend und verständlich aufzubereiten.</p>
-  </header>
+  </div>
 
-  <ol class="archive">
-    @for (sample of samples; track sample.title) {
-      <li>
-        <p class="kicker"><span class="year">{{ sample.year }}</span> · {{ sample.kind }}</p>
-        <div>
-          <h2>{{ sample.title }}</h2>
-          <p>{{ sample.text }}</p>
-        </div>
-      </li>
-    }
-  </ol>
+  <section>
+    <ol class="entries">
+      @for (sample of samples; track sample.title) {
+        <li>
+          <p class="meta">{{ sample.year }} · {{ sample.kind }}</p>
+          <h2 class="heading">{{ sample.title }}</h2>
+          <p class="text">{{ sample.text }}</p>
+        </li>
+      }
+    </ol>
+  </section>
 </main>

@@ -1,24 +1,18 @@
-<main class="article contact">
-  <header class="article-head">
-    <p class="kicker">Kontakt</p>
-    <h1>Schreiben Sie mir<span class="dot">.</span></h1>
-    <p class="lead">Sie sind an einer Zusammenarbeit interessiert? Eine kurze Nachricht genügt.</p>
-  </header>
+<main>
+  <div class="intro">
+    <h1 class="title">Kontakt<span class="point">.</span></h1>
+    <p class="lead">Sie sind an einer Zusammenarbeit interessiert? Schreiben Sie mir einfach eine E-Mail.</p>
+    <p><a class="button" href="mailto:mail@moritzoehl.de"><app-icon [svg]="icons.Mail" /> mail&#64;moritzoehl.de</a></p>
+  </div>
 
-  <a class="mail" href="mailto:mail@moritzoehl.de">mail&#64;moritzoehl.de</a>
-
-  <dl class="facts">
-    <div>
-      <dt class="kicker">Anschrift</dt>
+  <section>
+    <dl class="details">
+      <dt class="meta">Anschrift</dt>
       <dd>Moritz Oehl<br>Lahnstraße 7<br>71083 Herrenberg</dd>
-    </div>
-    <div>
-      <dt class="kicker">Mobil</dt>
+      <dt class="meta">Mobil</dt>
       <dd><a href="tel:+4917661156459">0176 611 56 459</a></dd>
-    </div>
-    <div>
-      <dt class="kicker">Soziale Netzwerke</dt>
-      <dd><a href="https://www.xing.com/profile/Moritz_Oehl" target="_blank" rel="noopener">XING <app-icon [svg]="icons.ArrowUpRight" /></a></dd>
-    </div>
-  </dl>
+      <dt class="meta">Soziale Netzwerke</dt>
+      <dd><a href="https://www.xing.com/profile/Moritz_Oehl" target="_blank" rel="noopener">XING</a></dd>
+    </dl>
+  </section>
 </main>
