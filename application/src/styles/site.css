@@ -102,9 +102,9 @@ p {
   hyphens: manual;
 }
 
-.lead,
-.quote {
-  hanging-punctuation: first;
+/* An opening quotation mark hangs into the margin, so the text keeps its edge */
+blockquote.quote {
+  text-indent: -.42em;
 }
 
 .point {
@@ -235,38 +235,14 @@ footer[siteFooter] {
   font-size: clamp(3rem, 9vw, 6rem);
 }
 
-/* The start page opens wide: the greeting across the page, who is greeting below it on the right */
-.intro.wide {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  column-gap: var(--space-l);
-  max-width: none;
-}
-
-.intro.wide .title {
-  grid-column: 1 / -1;
-  font-size: clamp(3.5rem, 13vw, 10rem);
+/* The start page greets large; who is greeting follows in the lead */
+.intro.greeting .title {
+  font-size: clamp(3.5rem, 13vw, 9rem);
   line-height: .92;
 }
 
-.intro.wide .lead {
-  grid-column: 2;
-  margin-top: var(--space-l);
-}
-
-.intro.wide + section {
-  margin-top: var(--space-xl);
-}
-
-@media (max-width: 52rem) {
-  .intro.wide {
-    grid-template-columns: 1fr;
-  }
-
-  .intro.wide .lead {
-    grid-column: 1;
-    margin-top: var(--space-m);
-  }
+.intro.greeting .lead {
+  max-width: 34rem;
 }
 
 section {
@@ -321,7 +297,7 @@ section {
   background: var(--point);
 }
 
-/* The quote on the start page: set like a large heading */
+/* The quote on the start page: set like a large heading, its quotation marks in red */
 .quote {
   max-width: 24ch;
   font-size: clamp(1.875rem, 4.4vw, 3.25rem);
