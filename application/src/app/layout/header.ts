@@ -1,7 +1,7 @@
-import { Component } from '@angular/core';
+import { Component, input } from '@angular/core';
 
-// The site is one page: the links lead to its sections
-const sections = [
+// Every link leads to a page of its own; the start page is the name
+const pages = [
   { id: 'werdegang', name: 'Werdegang' },
   { id: 'texte', name: 'Texte' },
   { id: 'kontakt', name: 'Kontakt' },
@@ -12,12 +12,14 @@ const sections = [
   template: `
     <a class="name" href="/" aria-label="Moritz Oehl, zur Startseite">Moritz Oehl<span class="point">.</span></a>
     <nav aria-label="Seiten">
-      @for (section of sections; track section.id) {
-        <a [href]="'/#' + section.id">{{ section.name }}<span class="point">.</span></a>
+      @for (page of pages; track page.id) {
+        <a [href]="'/' + page.id + '/'" [attr.aria-current]="section() === page.id ? 'page' : null">{{ page.name }}<span class="point">.</span></a>
       }
     </nav>
   `,
 })
 export class Header {
-  protected readonly sections = sections;
+  readonly section = input<string>(); // the page's link, marked as current
+
+  protected readonly pages = pages;
 }

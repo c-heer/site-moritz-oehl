@@ -25,77 +25,24 @@
     <blockquote class="quote"><span class="point">„</span>Die Fähigkeit, sich klar auszudrücken, ist die Voraussetzung dafür, andere zu beeinflussen.<span class="point">“</span></blockquote>
   </section>
 
-  <section class="flow" id="werdegang">
-    <h2 class="title">Werdegang<span class="point">.</span></h2>
-    <ol class="timeline">
-      @for (step of career; track step.years + step.role) {
-        <li>
-          <span class="meta">{{ step.years }}</span>
-          <div>
-            <p class="role">{{ step.role }}</p>
-            <p class="text">{{ step.employer }}</p>
-          </div>
-        </li>
-      }
-    </ol>
-
-    <h3 class="heading">Studium<span class="point">.</span></h3>
-    <ol class="timeline">
-      <li>
-        <span class="meta">2000 – 2006</span>
-        <div>
-          <p class="role">Magister (M.A.) in Anglistik, BWL und Kommunikationswissenschaften</p>
-          <p class="text">Otto-Friedrich-Universität Bamberg</p>
-        </div>
-      </li>
-      <li>
-        <span class="meta">2002 – 2003</span>
-        <div>
-          <p class="role">Anglistik, Geschichte und Volkswirtschaftslehre</p>
-          <p class="text">The University of the South, Sewanee (USA)</p>
-        </div>
-      </li>
-    </ol>
-
-    <h3 class="heading">Sprachen<span class="point">.</span></h3>
-    <ul class="timeline">
-      @for (language of languages; track language.name) {
-        <li>
-          <span class="meta">{{ language.level }}</span>
-          <p class="role">{{ language.name }}</p>
-        </li>
-      }
-    </ul>
-  </section>
-
-  <section id="texte">
-    <div class="flow">
-      <h2 class="title">Texte<span class="point">.</span></h2>
-      <p class="lead">Reportagen, Porträts und Features aus meiner Zeit als Journalist und in der Unternehmenskommunikation.</p>
+  <section>
+    <div class="cards two">
+      <a class="card" href="/werdegang/">
+        <h2 class="heading">Werdegang<span class="point">.</span></h2>
+        <p class="text">Vom freien Mitarbeiter einer Kreiszeitung über den SÜDKURIER bis in die Unternehmenskommunikation.</p>
+        <span class="more">Weiterlesen <app-icon [svg]="icons.ArrowRight" /></span>
+      </a>
+      <a class="card" href="/texte/">
+        <h2 class="heading">Texte<span class="point">.</span></h2>
+        <p class="text">Reportagen, Porträts und Features aus meiner Zeit als Journalist und in der Unternehmenskommunikation.</p>
+        <span class="more">Weiterlesen <app-icon [svg]="icons.ArrowRight" /></span>
+      </a>
     </div>
-    <ol class="cards two articles">
-      @for (article of articles; track article.title) {
-        <li class="card">
-          <div class="card-top">
-            <span class="tag">{{ article.kind }}</span>
-            <span class="meta">{{ article.year }}</span>
-          </div>
-          <h3 class="heading">
-            @if (article.quoted) {
-              <span class="point">„</span>{{ article.title }}<span class="point">“</span>
-            } @else {
-              {{ article.title }}
-            }
-          </h3>
-          <p class="text">{{ article.text }}</p>
-        </li>
-      }
-    </ol>
   </section>
 
-  <section class="panel" id="kontakt">
+  <section class="panel">
     <h2 class="quote">Kontakt<span class="point">.</span></h2>
+    <p class="text">Am einfachsten erreichen Sie mich per E-Mail.</p>
     <p><a class="button" href="mailto:mail@moritzoehl.de"><app-icon [svg]="icons.Mail" /> mail&#64;moritzoehl.de</a></p>
-    <p class="text">Moritz Oehl · Lahnstraße 7 · 71083 Herrenberg<br><a href="tel:+4917661156459">0176 611 56 459</a> · <a href="https://www.xing.com/profile/Moritz_Oehl" target="_blank" rel="noopener">XING</a></p>
   </section>
 </main>
