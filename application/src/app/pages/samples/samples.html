@@ -5,10 +5,13 @@
   </div>
 
   <section>
-    <ol class="entries">
+    <ol class="cards two">
       @for (sample of samples; track sample.title) {
-        <li>
-          <p class="meta">{{ sample.year }} · {{ sample.kind }}</p>
+        <li class="card">
+          <div class="card-top">
+            <span class="tag">{{ sample.kind }}</span>
+            <span class="meta">{{ sample.year }}</span>
+          </div>
           <h2 class="heading">{{ sample.title }}</h2>
           <p class="text">{{ sample.text }}</p>
         </li>

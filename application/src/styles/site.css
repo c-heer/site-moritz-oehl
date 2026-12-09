@@ -1,7 +1,7 @@
 /*
-  "Auf den Punkt": the site of a writer is set like a page of text.
-  One column for everything, space instead of lines, one typeface in five sizes,
-  and one red mark, the full stop, that ends the name and every page title.
+  "Auf den Punkt": the site of a writer. Text sits in a reading column; what belongs together
+  sits on a card, the one thing to do sits on a dark panel. Space instead of lines, one typeface
+  in fixed sizes, and one red mark, the full stop, that ends the name and every page title.
 */
 @font-face {
   font-family: 'Inter';
@@ -16,9 +16,13 @@
   --ink: #161616;
   --muted: #6e6e6e;
   --point: #d0402b;
+  --card: #f4f2ee;
+  --card-hover: #ece9e3;
+  --radius: 1.25rem;
 
-  /* The column every block sits in */
-  --measure: 44rem;
+  /* The page, and the column text is read in */
+  --width: 72rem;
+  --measure: 42rem;
   --gutter: clamp(1.5rem, 5vw, 2.5rem);
 
   /* Spacing: within a block, between blocks, before a heading, between sections */
@@ -143,7 +147,7 @@ a:hover {
   display: flex;
   flex-direction: column;
   min-height: 100vh;
-  max-width: calc(var(--measure) + 2 * var(--gutter));
+  max-width: calc(var(--width) + 2 * var(--gutter));
   margin: 0 auto;
   padding: 0 var(--gutter);
 }
@@ -205,12 +209,26 @@ footer[siteFooter] {
   padding-top: var(--space-xl);
 }
 
+.intro,
+.flow {
+  max-width: var(--measure);
+}
+
+.intro .title {
+  font-size: clamp(3rem, 9vw, 6rem);
+}
+
 section {
   margin-top: var(--space-xl);
 }
 
 .intro + section {
   margin-top: var(--space-l);
+}
+
+/* Blocks that belong together follow closely */
+.panel + .cards {
+  margin-top: 1rem;
 }
 
 .flow > * + *,
@@ -252,46 +270,13 @@ section {
   background: var(--point);
 }
 
-/* Entries: work samples and the start page's overview, one after the other */
-.entries {
-  list-style: none;
-}
-
-.entries > li + li {
-  margin-top: var(--space-l);
-}
-
-.entries .heading {
-  margin: .25rem 0 var(--space-s);
-}
-
-.entries .text {
-  color: var(--muted);
-}
-
-.more {
-  display: inline-flex;
-  align-items: center;
-  gap: .35rem;
-  margin-top: var(--space-s);
-  font-weight: 500;
-  text-decoration: none;
-}
-
-.more .icon {
-  transition: translate .15s;
-}
-
-.more:hover .icon {
-  translate: .2rem 0;
-}
-
 /* The quote on the start page: set like a large heading */
 .quote {
-  font-size: clamp(1.625rem, 4vw, 2.25rem);
-  font-weight: 600;
-  line-height: 1.25;
-  letter-spacing: -.028em;
+  max-width: 22ch;
+  font-size: clamp(2rem, 5vw, 3.5rem);
+  font-weight: 650;
+  line-height: 1.12;
+  letter-spacing: -.035em;
   text-wrap: balance;
 }
 
@@ -314,16 +299,143 @@ section {
   color: var(--paper);
 }
 
-/* Contact details: label and value side by side */
-.details {
+/* Cards: what belongs together, side by side */
+.cards {
   display: grid;
-  grid-template-columns: 10rem 1fr;
-  align-items: baseline;
-  gap: var(--space-m);
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr));
+  gap: 1rem;
+  list-style: none;
 }
 
-.details a {
+.cards.two {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 24rem), 1fr));
+}
+
+.card {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-s);
+  padding: clamp(1.5rem, 3vw, 2.25rem);
+  border-radius: var(--radius);
+  background: var(--card);
+  color: inherit;
   text-decoration: none;
+  transition: background .15s;
+}
+
+a.card:hover {
+  background: var(--card-hover);
+  color: inherit;
+}
+
+.card .heading + .text,
+.card .heading + .points {
+  margin-top: var(--space-s);
+}
+
+.card .text {
+  color: var(--muted);
+}
+
+.card .more {
+  margin-top: auto;
+  padding-top: var(--space-m);
+}
+
+.card-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-m);
+  margin-bottom: var(--space-s);
+}
+
+.tag {
+  padding: .2rem .65rem;
+  border-radius: 999px;
+  background: var(--paper);
+  font-size: .8125rem;
+  font-weight: 500;
+  color: var(--ink);
+}
+
+.more {
+  display: inline-flex;
+  align-items: center;
+  gap: .35rem;
+  font-weight: 500;
+  text-decoration: none;
+}
+
+.more .icon {
+  transition: translate .15s;
+}
+
+a:hover .more .icon,
+.more:hover .icon {
+  translate: .2rem 0;
+}
+
+a:hover .more {
+  color: var(--point);
+}
+
+/* Numbers: the facts of a career, large */
+.number {
+  font-size: clamp(2.5rem, 5vw, 3.5rem);
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: -.045em;
+}
+
+.number + .text {
+  margin-top: var(--space-s);
+}
+
+/* Panel: the one thing to do, dark */
+.panel {
+  padding: clamp(2rem, 6vw, 4.5rem);
+  border-radius: var(--radius);
+  background: var(--ink);
+  color: var(--paper);
+}
+
+.panel > * {
+  max-width: var(--measure);
+}
+
+.panel > * + * {
+  margin-top: var(--space-m);
+}
+
+.panel .quote {
+  max-width: 28ch;
+}
+
+.panel .text {
+  color: color-mix(in srgb, var(--paper) 70%, transparent);
+}
+
+.panel .button {
+  background: var(--paper);
+  color: var(--ink);
+}
+
+.panel .button:hover {
+  background: var(--point);
+  color: var(--paper);
+}
+
+.panel a.quote {
+  display: inline-block;
+  max-width: none;
+  font-size: clamp(1.5rem, 6.5vw, 3.5rem);
+  white-space: nowrap;
+  text-decoration: none;
+}
+
+.panel a:not(.button) {
+  text-decoration-color: color-mix(in srgb, var(--paper) 40%, transparent);
 }
 
 @media (max-width: 36rem) {
@@ -336,14 +448,5 @@ section {
 
   header[siteHeader] nav a {
     font-size: .875rem;
-  }
-
-  .details {
-    grid-template-columns: 1fr;
-    gap: 0;
-  }
-
-  .details dd + dt {
-    margin-top: var(--space-m);
   }
 }
