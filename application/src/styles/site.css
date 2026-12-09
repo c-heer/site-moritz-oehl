@@ -29,6 +29,13 @@
   --space-l: 3rem;
   --space-xl: clamp(4.5rem, 10vw, 7.5rem);
 
+  /* Type: five sizes and no others */
+  --size-display: clamp(3.75rem, 14vw, 11rem);
+  --size-title: clamp(2rem, 5vw, 3.75rem);
+  --size-lead: clamp(1.25rem, 2.4vw, 1.5rem);
+  --size-body: 1.0625rem;
+  --size-meta: .875rem;
+
   /* The point as a mark: its size, and where it sits on a timeline */
   --dot: .75rem;
 }
@@ -50,40 +57,40 @@ html {
   text-size-adjust: 100%;
 }
 
-/* Type: a fixed set of sizes, each with its own weight, tracking and leading */
+/* Type: the five sizes, each with its own weight, tracking and leading */
 body,
 .text {
-  font-size: 1.0625rem;
+  font-size: var(--size-body);
   font-weight: 400;
   line-height: 1.7;
   letter-spacing: -.006em;
 }
 
 .display {
-  font-size: clamp(3.75rem, 14vw, 11rem);
+  font-size: var(--size-display);
   font-weight: 700;
   line-height: .9;
   letter-spacing: -.045em;
 }
 
 .title {
-  font-size: clamp(2.75rem, 8vw, 5.5rem);
-  font-weight: 700;
-  line-height: 1;
-  letter-spacing: -.04em;
+  font-size: var(--size-title);
+  font-weight: 650;
+  line-height: 1.05;
+  letter-spacing: -.035em;
   text-wrap: balance;
 }
 
 .statement {
-  font-size: clamp(1.75rem, 5vw, 4rem);
-  font-weight: 600;
+  font-size: var(--size-title);
+  font-weight: 650;
   line-height: 1.1;
-  letter-spacing: -.03em;
+  letter-spacing: -.035em;
   text-wrap: balance;
 }
 
 .heading {
-  font-size: clamp(1.375rem, 3vw, 1.75rem);
+  font-size: var(--size-lead);
   font-weight: 650;
   line-height: 1.25;
   letter-spacing: -.015em;
@@ -91,14 +98,14 @@ body,
 }
 
 .lead {
-  font-size: clamp(1.25rem, 2.4vw, 1.5rem);
+  font-size: var(--size-lead);
   font-weight: 400;
   line-height: 1.5;
   letter-spacing: -.015em;
 }
 
 .meta {
-  font-size: .875rem;
+  font-size: var(--size-meta);
   font-weight: 500;
   line-height: 1.5;
   color: var(--muted);
@@ -203,7 +210,7 @@ footer[siteFooter] a {
 }
 
 header[siteHeader] nav a {
-  font-size: .9375rem;
+  font-size: var(--size-meta);
   font-weight: 500;
 }
 
@@ -354,10 +361,10 @@ section {
 }
 
 .stations .year {
-  font-size: clamp(2rem, 3.6vw, 2.75rem);
-  font-weight: 700;
-  line-height: 1;
-  letter-spacing: -.035em;
+  font-size: var(--size-lead);
+  font-weight: 650;
+  line-height: 1.25;
+  letter-spacing: -.015em;
   font-variant-numeric: tabular-nums;
 }
 
@@ -451,7 +458,7 @@ section {
 }
 
 .archive .year {
-  font-size: clamp(1.375rem, 3vw, 1.75rem);
+  font-size: var(--size-lead);
   font-weight: 650;
   line-height: 1.25;
   letter-spacing: -.015em;
@@ -471,7 +478,7 @@ section {
 /* Contact: the address large, the rest small beside each other */
 .mail {
   display: inline-block;
-  font-size: clamp(1.75rem, 6.5vw, 5rem);
+  font-size: var(--size-title);
   font-weight: 650;
   line-height: 1.1;
   letter-spacing: -.035em;
@@ -519,7 +526,7 @@ section {
   }
 
   header[siteHeader] nav a {
-    font-size: .875rem;
+    font-size: var(--size-meta);
   }
 
   /* The stations run down the page like the career */
@@ -555,9 +562,5 @@ section {
   .index a,
   .archive li {
     grid-template-columns: 1fr;
-  }
-
-  .archive .year {
-    font-size: 1rem;
   }
 }
