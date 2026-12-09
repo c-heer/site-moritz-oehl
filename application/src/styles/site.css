@@ -121,7 +121,7 @@ header[siteHeader] {
   justify-content: space-between;
   gap: .75rem 2rem;
   padding: 1.75rem 0 1.25rem;
-  border-bottom: 3px double var(--ink);
+  border-bottom: 1px solid var(--rule);
 }
 
 .masthead {
@@ -160,7 +160,7 @@ footer[siteFooter] {
   gap: .75rem 2rem;
   margin-top: 6rem;
   padding: 1.5rem 0 2.5rem;
-  border-top: 1px solid var(--ink);
+  border-top: 1px solid var(--rule);
   font-family: var(--sans);
   font-size: .75rem;
   letter-spacing: .04em;
@@ -440,8 +440,7 @@ footer[siteFooter] a {
   font-weight: 600;
   letter-spacing: -.045em;
   line-height: 1;
-  text-decoration-thickness: 2px;
-  text-underline-offset: .15em;
+  text-decoration: none;
   hyphens: none;
   overflow-wrap: anywhere;
 }
@@ -449,11 +448,19 @@ footer[siteFooter] a {
 .facts {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
-  border-top: 1px solid var(--ink);
+}
+
+.contact .article-head {
+  border-bottom: 0;
+  padding-bottom: 0;
+}
+
+.facts a {
+  text-decoration: none;
 }
 
 .facts > div {
-  padding: 1.5rem 2rem 0 0;
+  padding: 0 2rem 0 0;
 }
 
 .facts dd {
